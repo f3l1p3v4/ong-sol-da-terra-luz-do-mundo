@@ -1,0 +1,5 @@
+---
+import { fronts } from '../lib/site';
+import Icon from './Icon.astro';
+---
+<div class="fronts">{fronts.map(front => <article class="front"><div class="front-top"><Icon name={front.icon} size={34}/><span>{front.number}</span></div><h3>{front.title}</h3><p>{front.text}</p></article>)}</div>

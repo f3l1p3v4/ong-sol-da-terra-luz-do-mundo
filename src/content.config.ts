@@ -1,0 +1,10 @@
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
+import { glob } from 'astro/loaders';
+const imageFields = { image: z.string().default(''), imageAlt: z.string().default('') };
+const entry = { title: z.string().min(1), slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/), summary: z.string().min(1), ...imageFields };
+const accessibleImage = (v: {image: string; imageAlt: string}) => !v.image || !!v.imageAlt.trim();
+const projects = defineCollection({ loader: glob({pattern: '**/*.md', base: './src/content/projetos'}), schema: z.object({...entry, featured: z.boolean().default(false), status: z.enum(['ativo', 'concluído', 'consulte disponibilidade'])}).refine(accessibleImage, 'Preencha o texto alternativo da imagem.') });
+const news = defineCollection({ loader: glob({pattern: '**/*.md', base: './src/content/noticias'}), schema: z.object({...entry, date: z.coerce.date(), published: z.boolean().default(false)}).refine(accessibleImage, 'Preencha o texto alternativo da imagem.') });
+const gallery = defineCollection({ loader: glob({pattern: '**/*.json', base: './src/content/galeria'}), schema: z.object({ image: z.string().min(1), alt: z.string().min(1), caption: z.string().default(''), authorized: z.boolean().default(false) }) });
+export const collections = { projects, news, gallery };

@@ -1,0 +1,10 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Help from '../components/Help.astro';
+import Media from '../components/Media.astro';
+import {settings,whatsapp} from '../lib/site';
+const d=settings.donations;
+const show=d.enabled && !!d.beneficiary.trim() && !!(d.pix.trim() || d.bank.trim());
+---
+<Layout title="Como ajudar" description="Doe itens, seja voluntário ou apoie como parceiro. Converse com a ONG e descubra como contribuir."><PageIntro eyebrow="FAÇA PARTE" title="A transformação também passa por você." description="Há diferentes maneiras de somar. Entre em contato para conhecer as necessidades e possibilidades atuais."/><Help/>{show && <section class="section"><div class="container donation-panel"><div><span class="eyebrow">DOAÇÕES INSTITUCIONAIS</span><h2>Apoie a ONG</h2><p>Beneficiário: <strong>{d.beneficiary}</strong></p>{d.pix && <p>Chave Pix: <strong class="break-word">{d.pix}</strong></p>}{d.bank && <p class="preserve-lines">{d.bank}</p>}<a class="text-link" href={whatsapp('Olá! Gostaria de orientação sobre uma doação institucional.')} target="_blank" rel="noopener noreferrer">Tirar dúvidas com a ONG ↗</a></div>{d.qrCode && <div class="qr-image"><Media contain src={d.qrCode} alt={`QR Code para doação institucional a ${d.beneficiary}`}/></div>}</div></section>}<section class="section"><div class="container prose article"><h2>Vamos encontrar a melhor forma de contribuir?</h2><p>Antes de levar itens ou planejar uma ação, converse com a ONG. Assim, sua contribuição acompanha as necessidades atuais da comunidade.</p><p>Para parcerias, você também pode escrever para <a href={`mailto:${settings.email}`}>{settings.email}</a>.</p><a class="button" href={whatsapp('Olá! Quero ajudar a ONG. Como posso contribuir?')} target="_blank" rel="noopener noreferrer">Quero ajudar pelo WhatsApp ↗</a></div></section></Layout>

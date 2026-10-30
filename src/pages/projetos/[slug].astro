@@ -1,0 +1,11 @@
+---
+import { getCollection, render } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Media from '../../components/Media.astro';
+import { whatsapp,statusLabel } from '../../lib/site';
+export async function getStaticPaths(){const all=await getCollection('projects');const slugs=new Set<string>();return all.map(project=>{if(slugs.has(project.data.slug))throw new Error('Slug de projeto duplicado');slugs.add(project.data.slug);return {params:{slug:project.data.slug},props:{project}};});}
+const {project}=Astro.props;
+const {Content}=await render(project);
+---
+<Layout title={project.data.title} description={project.data.summary} image={project.data.image || undefined}><PageIntro eyebrow="PROJETOS E AÇÕES" title={project.data.title} description={project.data.summary}/><section class="section"><div class="container article-layout"><article class="prose">{project.data.image && <Media src={project.data.image} alt={project.data.imageAlt}/>}<Content/></article><aside class="aside-note"><span class="eyebrow">SOBRE A INICIATIVA</span><h2>Vamos conversar?</h2><span class="status">{statusLabel(project.data.status)}</span><p>A ONG pode orientar você sobre inscrições, atividades e formas de apoiar.</p><a class="button" href={whatsapp(`Olá! Gostaria de saber sobre o ${project.data.title} e a disponibilidade atual das atividades.`)} target="_blank" rel="noopener noreferrer">Consultar pelo WhatsApp ↗</a><a class="text-link" href="/projetos/">← Todos os projetos</a></aside></div></section></Layout>

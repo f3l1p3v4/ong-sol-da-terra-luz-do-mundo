@@ -1,0 +1,9 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import Fronts from '../components/Fronts.astro';
+import Media from '../components/Media.astro';
+import Help from '../components/Help.astro';
+import { about } from '../lib/site';
+---
+<Layout title="Quem somos" description={about.intro}><PageIntro eyebrow="NOSSA HISTÓRIA" title={about.title} description={about.intro}/><section class="section"><div class="container about-layout"><div class="history-mark"><span>DESDE</span><strong>2013</strong><p>Raízes em Campo Grande.<br/>Presença na comunidade.</p></div><div class="prose"><h2>Como tudo começou</h2><p>{about.history}</p><h2>Áreas que nos conectam</h2><p>{about.presentation}</p><p>Esta apresentação reúne informações dos materiais fornecidos pela ONG. Para conhecer o trabalho de perto e confirmar as ações em andamento, entre em contato.</p><a class="text-link" href="/contato/">Converse com a ONG ↗</a></div></div>{about.image && <div class="container about-image"><Media src={about.image} alt={about.imageAlt}/></div>}</section><section class="section fronts-section"><div class="container"><span class="eyebrow">NOSSAS FRENTES</span><h2>O cuidado tem muitos caminhos.</h2><Fronts/></div></section><Help/></Layout>

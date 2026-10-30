@@ -1,0 +1,432 @@
+{
+  "backend": {
+    "name": "github",
+    "repo": "CONFIGURAR/REPOSITORIO",
+    "branch": "main"
+  },
+  "local_backend": true,
+  "locale": "pt",
+  "media_folder": "public/uploads",
+  "public_folder": "/uploads",
+  "publish_mode": "simple",
+  "slug": {
+    "encoding": "ascii",
+    "clean_accents": true,
+    "sanitize_replacement": "-"
+  },
+  "editor": {
+    "preview": true
+  },
+  "collections": [
+    {
+      "name": "pages",
+      "label": "Páginas e configurações",
+      "files": [
+        {
+          "name": "settings",
+          "label": "Configurações gerais e contatos",
+          "file": "src/data/settings.json",
+          "fields": [
+            {
+              "name": "name",
+              "label": "Nome público",
+              "widget": "string"
+            },
+            {
+              "name": "logo",
+              "label": "Logotipo (opcional)",
+              "widget": "image",
+              "required": false,
+              "default": "",
+              "hint": "Envie somente arquivos autorizados pela ONG. Prefira WebP/JPEG até 1600 px; não publique capturas de redes sociais."
+            },
+            {
+              "name": "description",
+              "label": "Descrição institucional",
+              "widget": "text"
+            },
+            {
+              "name": "phone",
+              "label": "Telefone",
+              "widget": "string"
+            },
+            {
+              "name": "whatsapp",
+              "label": "WhatsApp exibido",
+              "widget": "string"
+            },
+            {
+              "name": "whatsappUrl",
+              "label": "Link do WhatsApp",
+              "widget": "string",
+              "hint": "Formato: https://wa.me/5567991527486"
+            },
+            {
+              "name": "email",
+              "label": "E-mail",
+              "widget": "string"
+            },
+            {
+              "name": "address",
+              "label": "Endereço completo",
+              "widget": "text"
+            },
+            {
+              "name": "cnpj",
+              "label": "CNPJ",
+              "widget": "string"
+            },
+            {
+              "name": "instagram",
+              "label": "Instagram",
+              "widget": "string",
+              "required": false,
+              "default": ""
+            },
+            {
+              "name": "facebook",
+              "label": "Facebook",
+              "widget": "string",
+              "required": false,
+              "default": "",
+              "hint": "Deixe vazio enquanto não houver endereço oficial confirmado."
+            },
+            {
+              "name": "socialImage",
+              "label": "Imagem social padrão",
+              "widget": "image",
+              "required": false,
+              "default": "",
+              "hint": "Envie somente arquivos autorizados pela ONG. Prefira WebP/JPEG até 1600 px; não publique capturas de redes sociais."
+            },
+            {
+              "name": "donations",
+              "label": "Doações institucionais",
+              "widget": "object",
+              "hint": "Não use dados de campanhas individuais. Confirme tudo com a ONG antes de ativar.",
+              "fields": [
+                {
+                  "name": "enabled",
+                  "label": "Confirmo os dados institucionais e autorizo a exibição",
+                  "widget": "boolean",
+                  "default": false
+                },
+                {
+                  "name": "pix",
+                  "label": "Chave Pix",
+                  "widget": "string",
+                  "required": false,
+                  "default": ""
+                },
+                {
+                  "name": "beneficiary",
+                  "label": "Nome do beneficiário",
+                  "widget": "string",
+                  "required": false,
+                  "default": "",
+                  "hint": "Obrigatório para exibir. Confirme a titularidade institucional."
+                },
+                {
+                  "name": "qrCode",
+                  "label": "QR Code institucional",
+                  "widget": "image",
+                  "required": false,
+                  "default": "",
+                  "hint": "Envie somente arquivos autorizados pela ONG. Prefira WebP/JPEG até 1600 px; não publique capturas de redes sociais."
+                },
+                {
+                  "name": "bank",
+                  "label": "Dados bancários",
+                  "widget": "text",
+                  "required": false,
+                  "default": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "home",
+          "label": "Página inicial",
+          "file": "src/data/home.json",
+          "fields": [
+            {
+              "name": "title",
+              "label": "Título do destaque",
+              "widget": "string"
+            },
+            {
+              "name": "intro",
+              "label": "Texto do destaque",
+              "widget": "text"
+            },
+            {
+              "name": "image",
+              "label": "Imagem (opcional)",
+              "widget": "image",
+              "required": false,
+              "default": "",
+              "hint": "Envie somente arquivos autorizados pela ONG. Prefira WebP/JPEG até 1600 px; não publique capturas de redes sociais."
+            },
+            {
+              "name": "imageAlt",
+              "label": "Texto alternativo da imagem",
+              "widget": "string",
+              "required": false,
+              "default": "",
+              "hint": "Obrigatório ao preencher imagem. Descreva o conteúdo para quem não pode vê-lo."
+            },
+            {
+              "name": "aboutTitle",
+              "label": "Título de quem somos",
+              "widget": "string"
+            },
+            {
+              "name": "about",
+              "label": "Apresentação institucional",
+              "widget": "text",
+              "hint": "Diferencie fatos documentados de textos editoriais. Não invente resultados."
+            },
+            {
+              "name": "helpTitle",
+              "label": "Título da chamada para ajudar",
+              "widget": "string"
+            },
+            {
+              "name": "helpText",
+              "label": "Texto da chamada para ajudar",
+              "widget": "text"
+            }
+          ]
+        },
+        {
+          "name": "about",
+          "label": "Quem somos",
+          "file": "src/data/about.json",
+          "fields": [
+            {
+              "name": "title",
+              "label": "Título",
+              "widget": "string"
+            },
+            {
+              "name": "intro",
+              "label": "Introdução",
+              "widget": "text"
+            },
+            {
+              "name": "history",
+              "label": "História",
+              "widget": "text"
+            },
+            {
+              "name": "presentation",
+              "label": "Apresentação",
+              "widget": "text"
+            },
+            {
+              "name": "image",
+              "label": "Imagem (opcional)",
+              "widget": "image",
+              "required": false,
+              "default": "",
+              "hint": "Envie somente arquivos autorizados pela ONG. Prefira WebP/JPEG até 1600 px; não publique capturas de redes sociais."
+            },
+            {
+              "name": "imageAlt",
+              "label": "Texto alternativo da imagem",
+              "widget": "string",
+              "required": false,
+              "default": "",
+              "hint": "Obrigatório ao preencher imagem. Descreva o conteúdo para quem não pode vê-lo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "projects",
+      "label": "Projetos e ações",
+      "label_singular": "Projeto",
+      "folder": "src/content/projetos",
+      "create": true,
+      "slug": "{{slug}}",
+      "identifier_field": "slug",
+      "preview_path": "projetos/{{slug}}/",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Título",
+          "widget": "string"
+        },
+        {
+          "name": "slug",
+          "label": "Endereço da página (slug)",
+          "widget": "string",
+          "pattern": [
+            "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "Use letras minúsculas sem acentos, números e hífens."
+          ],
+          "hint": "Exemplo: criancas-do-futuro. Alterar remove o endereço anterior."
+        },
+        {
+          "name": "summary",
+          "label": "Resumo",
+          "widget": "text"
+        },
+        {
+          "name": "image",
+          "label": "Imagem (opcional)",
+          "widget": "image",
+          "required": false,
+          "default": "",
+          "hint": "Envie somente arquivos autorizados pela ONG. Prefira WebP/JPEG até 1600 px; não publique capturas de redes sociais."
+        },
+        {
+          "name": "imageAlt",
+          "label": "Texto alternativo da imagem",
+          "widget": "string",
+          "required": false,
+          "default": "",
+          "hint": "Obrigatório ao preencher imagem. Descreva o conteúdo para quem não pode vê-lo."
+        },
+        {
+          "name": "featured",
+          "label": "Destacar na página inicial",
+          "widget": "boolean",
+          "default": false
+        },
+        {
+          "name": "status",
+          "label": "Situação",
+          "widget": "select",
+          "options": [
+            {
+              "label": "Ativo",
+              "value": "ativo"
+            },
+            {
+              "label": "Concluído",
+              "value": "concluído"
+            },
+            {
+              "label": "Consulte a ONG sobre disponibilidade",
+              "value": "consulte disponibilidade"
+            }
+          ],
+          "default": "consulte disponibilidade"
+        },
+        {
+          "name": "body",
+          "label": "Conteúdo",
+          "widget": "markdown"
+        }
+      ]
+    },
+    {
+      "name": "news",
+      "label": "Notícias e atividades",
+      "label_singular": "Notícia",
+      "folder": "src/content/noticias",
+      "create": true,
+      "slug": "{{slug}}",
+      "identifier_field": "slug",
+      "preview_path": "noticias/{{slug}}/",
+      "fields": [
+        {
+          "name": "title",
+          "label": "Título",
+          "widget": "string"
+        },
+        {
+          "name": "slug",
+          "label": "Endereço da página (slug)",
+          "widget": "string",
+          "pattern": [
+            "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "Use letras minúsculas sem acentos, números e hífens."
+          ],
+          "hint": "Exemplo: criancas-do-futuro. Alterar remove o endereço anterior."
+        },
+        {
+          "name": "summary",
+          "label": "Resumo",
+          "widget": "text"
+        },
+        {
+          "name": "image",
+          "label": "Imagem (opcional)",
+          "widget": "image",
+          "required": false,
+          "default": "",
+          "hint": "Envie somente arquivos autorizados pela ONG. Prefira WebP/JPEG até 1600 px; não publique capturas de redes sociais."
+        },
+        {
+          "name": "imageAlt",
+          "label": "Texto alternativo da imagem",
+          "widget": "string",
+          "required": false,
+          "default": "",
+          "hint": "Obrigatório ao preencher imagem. Descreva o conteúdo para quem não pode vê-lo."
+        },
+        {
+          "name": "date",
+          "label": "Data de publicação",
+          "widget": "datetime",
+          "date_format": "DD/MM/YYYY",
+          "time_format": false,
+          "format": "YYYY-MM-DD",
+          "hint": "Datas futuras só entram no ar em um novo build após essa data (UTC)."
+        },
+        {
+          "name": "published",
+          "label": "Publicar no site",
+          "widget": "boolean",
+          "default": false,
+          "hint": "Desative para manter o arquivo como rascunho. Salvar com esta opção ativa publica após o build."
+        },
+        {
+          "name": "body",
+          "label": "Conteúdo",
+          "widget": "markdown"
+        }
+      ]
+    },
+    {
+      "name": "gallery",
+      "label": "Galeria autorizada",
+      "label_singular": "Foto",
+      "folder": "src/content/galeria",
+      "create": true,
+      "format": "json",
+      "extension": "json",
+      "identifier_field": "caption",
+      "slug": "{{slug}}",
+      "fields": [
+        {
+          "name": "image",
+          "label": "Fotografia",
+          "widget": "image",
+          "hint": "A ONG precisa confirmar autorização de uso, especialmente para crianças."
+        },
+        {
+          "name": "caption",
+          "label": "Legenda",
+          "widget": "string"
+        },
+        {
+          "name": "alt",
+          "label": "Texto alternativo",
+          "widget": "string",
+          "hint": "Descreva a fotografia sem expor dados de beneficiários."
+        },
+        {
+          "name": "authorized",
+          "label": "A ONG confirmou autorização adequada para publicação",
+          "widget": "boolean",
+          "default": false
+        }
+      ]
+    }
+  ]
+}

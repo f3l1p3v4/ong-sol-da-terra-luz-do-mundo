@@ -1,0 +1,10 @@
+---
+import {getCollection,render} from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import Media from '../../components/Media.astro';
+export async function getStaticPaths(){const all=(await getCollection('news')).filter(p=>p.data.published && p.data.date<=new Date());const slugs=new Set<string>();return all.map(post=>{if(slugs.has(post.data.slug))throw new Error('Slug de notícia duplicado');slugs.add(post.data.slug);return {params:{slug:post.data.slug},props:{post}};});}
+const {post}=Astro.props;
+const {Content}=await render(post);
+---
+<Layout title={post.data.title} description={post.data.summary} image={post.data.image || undefined}><PageIntro eyebrow="NOTÍCIAS E ATIVIDADES" title={post.data.title} description={post.data.summary}/><section class="section"><article class="container prose article"><time datetime={post.data.date.toISOString()}>Publicado em {post.data.date.toLocaleDateString('pt-BR',{timeZone:'UTC'})}</time>{post.data.image && <Media src={post.data.image} alt={post.data.imageAlt}/>}<Content/><a class="text-link" href="/noticias/">← Todas as notícias</a></article></section></Layout>

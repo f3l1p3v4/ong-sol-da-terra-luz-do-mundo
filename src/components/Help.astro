@@ -1,0 +1,9 @@
+---
+import { home, whatsapp } from '../lib/site';
+import Icon from './Icon.astro';
+---
+<section class="help section" id="como-ajudar"><div class="container"><div class="help-heading"><div><span class="eyebrow">SOLIDARIEDADE NA PRÁTICA</span><h2>{home.helpTitle}</h2></div><p>{home.helpText}</p></div><div class="help-options">{[
+ ['01','Doe o que puder','Alimentos, roupas e outros itens podem ajudar. Consulte as necessidades atuais.','Quero doar','Olá! Quero doar alimentos, roupas ou outros itens. Quais são as necessidades atuais da ONG?'],
+ ['02','Compartilhe seu tempo','Sua vontade de participar pode encontrar um lugar por aqui. Converse com a ONG.','Quero ser voluntário','Olá! Gostaria de ser voluntário na ONG. Como posso participar?'],
+ ['03','Seja um parceiro','Aproxime sua empresa ou iniciativa das ações da comunidade. Vamos conversar?','Quero ser parceiro','Olá! Gostaria de apoiar a ONG como parceiro. Podemos conversar?']
+].map(([n,title,text,label,message])=><article><span class="help-number">{n}</span><h3>{title}</h3><p>{text}</p><a class="text-link" href={whatsapp(message)} target="_blank" rel="noopener noreferrer">{label}<Icon name="arrow" size={20}/></a></article>)}</div></div></section>

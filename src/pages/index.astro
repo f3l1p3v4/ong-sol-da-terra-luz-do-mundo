@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
+import {home} from '../lib/site';
+import Artwork from '../components/Artwork.astro';
+import Media from '../components/Media.astro';
+import Fronts from '../components/Fronts.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Help from '../components/Help.astro';
+import Contact from '../components/Contact.astro';
+import Icon from '../components/Icon.astro';
+const projects=(await getCollection('projects')).filter(p=>p.data.featured);
+const news=(await getCollection('news')).filter(p=>p.data.published && p.data.date<=new Date()).sort((a,b)=>b.data.date.getTime()-a.data.date.getTime()).slice(0,3);
+const photos=(await getCollection('gallery')).filter(p=>p.data.authorized);
+---
+<Layout>
+<section class="hero"><div class="container hero-layout"><div class="hero-copy"><span class="eyebrow"><span class="tiny-dot"></span> ACOLHER. CONECTAR. TRANSFORMAR.</span><h1>{home.title}</h1><p>{home.intro}</p><div class="hero-buttons"><a class="button" href="/como-ajudar/">Quero ajudar <Icon name="arrow" size={21}/></a><a class="secondary-link" href="/sobre/">Conheça nossa história <span aria-hidden="true">↗</span></a></div><div class="hero-note"><span class="note-line"></span><span>Uma história de solidariedade<br/><strong>que começou em 2013.</strong></span></div></div><div class="hero-art">{home.image ? <Media src={home.image} alt={home.imageAlt} eager/> : <Artwork/>}</div></div><div class="hero-bottom container"><span>RAÍZES NA COMUNIDADE. OLHOS NO FUTURO.</span><a href="#quem-somos">Conheça a ONG <span aria-hidden="true">↓</span></a></div></section>
+<section class="section about-section" id="quem-somos"><div class="container about-layout"><div><span class="eyebrow">QUEM SOMOS</span><h2>{home.aboutTitle}</h2></div><div class="about-copy"><p class="lead">{home.about}</p><p>Acolher pessoas e aproximar oportunidades é o fio que conecta as frentes de atuação divulgadas pela organização.</p><a href="/sobre/" class="text-link">Mais sobre a nossa história <Icon name="arrow" size={21}/></a></div></div></section>
+<section class="section fronts-section"><div class="container"><div class="section-heading"><div><span class="eyebrow">CUIDADO QUE SE MULTIPLICA</span><h2>Diferentes caminhos.<br/>O mesmo olhar humano.</h2></div><p>Conheça as frentes de atuação<br/>divulgadas pela nossa ONG.</p></div><Fronts/></div></section>
+<section class="section projects-section"><div class="container"><div class="section-heading"><div><span class="eyebrow">PROJETOS E AÇÕES</span><h2>Oportunidades para florescer.</h2></div><a href="/projetos/" class="text-link">Todos os projetos <Icon name="arrow" size={20}/></a></div>{projects.map(project=><ProjectCard project={project}/>)}</div></section>
+<Help/>
+{news.length>0 && <section class="section"><div class="container"><div class="section-heading"><div><span class="eyebrow">NOSSO DIA A DIA</span><h2>Notícias e atividades</h2></div><a class="text-link" href="/noticias/">Todas as notícias ↗</a></div><div class="news-grid">{news.map(post=><article>{post.data.image && <Media src={post.data.image} alt={post.data.imageAlt}/>}<time datetime={post.data.date.toISOString()}>{post.data.date.toLocaleDateString('pt-BR',{timeZone:'UTC'})}</time><h3><a href={`/noticias/${post.data.slug}/`}>{post.data.title}</a></h3><p>{post.data.summary}</p></article>)}</div></div></section>}
+{photos.length>0 && <section class="section gallery"><div class="container"><span class="eyebrow">NOSSA COMUNIDADE</span><h2>Encontros que contam histórias.</h2><div class="gallery-grid">{photos.map(photo=><figure><Media src={photo.data.image} alt={photo.data.alt}/>{photo.data.caption && <figcaption>{photo.data.caption}</figcaption>}</figure>)}</div></div></section>}
+<section class="section"><div class="container"><Contact/></div></section>
+</Layout>

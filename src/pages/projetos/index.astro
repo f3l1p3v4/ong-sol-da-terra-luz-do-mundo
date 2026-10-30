@@ -1,0 +1,8 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import PageIntro from '../../components/PageIntro.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+const projects=await getCollection('projects');
+---
+<Layout title="Projetos e ações" description="Conheça as iniciativas divulgadas pela ONG e consulte a disponibilidade atual de atividades."><PageIntro eyebrow="PROJETOS E AÇÕES" title="Cada iniciativa, uma possibilidade." description="Conheça as iniciativas divulgadas pela ONG. Consulte diretamente a organização sobre as atividades disponíveis atualmente."/><section class="section"><div class="container project-list">{projects.map(project=><ProjectCard project={project}/>)}</div></section></Layout>

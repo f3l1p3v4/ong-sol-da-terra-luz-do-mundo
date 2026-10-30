@@ -1,0 +1,10 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+interface Props { src:string; alt:string; eager?:boolean; contain?:boolean; }
+const {src,alt,eager=false,contain=false}=Astro.props;
+const assets=import.meta.glob<{default:ImageMetadata}>('/public/uploads/**/*.{png,jpg,jpeg,webp,avif,gif,svg}',{eager:true});
+const source=assets[`/public${decodeURI(src)}`]?.default;
+if(!source) throw new Error(`Imagem não encontrada em public/uploads: ${src}. Envie o arquivo antes de salvar.`);
+---
+<Image src={source} alt={alt} loading={eager?'eager':'lazy'} decoding="async" format="webp" widths={contain ? undefined : [480,800,1200].filter(w=>w<=source.width)} sizes={contain ? undefined : '(max-width: 700px) 100vw, 50vw'} />
