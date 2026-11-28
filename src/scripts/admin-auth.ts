@@ -128,20 +128,63 @@ function installLogoutBridge(): void {
   };
 }
 
-function launchCMS(user?: User): void {
+function loadScript(src: string): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const existing = document.querySelector<HTMLScriptElement>(`script[src="${src}"]`);
+    if (existing?.dataset.loaded === "true") {
+      resolve();
+      return;
+    }
+    const script = document.createElement("script");
+    script.src = src;
+    script.async = false;
+    script.onload = () => {
+      script.dataset.loaded = "true";
+      resolve();
+    };
+    script.onerror = () => reject(new Error(`Falha ao carregar ${src}`));
+    document.body.appendChild(script);
+  });
+}
+
+function normalizeIdentityHash(): void {
+  const hash = window.location.hash;
+  if (/^#\/(invite|recovery|confirmation|email_change|access)_token=/.test(hash)) {
+    window.history.replaceState(
+      null,
+      "",
+      `${window.location.pathname}${window.location.search}#${hash.slice(2)}`
+    );
+  }
+}
+
+async function launchCMS(user?: User): Promise<void> {
   if (cmsStarted) return;
   cmsStarted = true;
 
-  gateEl.hidden = true;
-  gateEl.setAttribute("aria-hidden", "true");
+  showScreen("loading");
+  titleEl.textContent = "Abrindo o painel...";
+  subtitleEl.textContent = "Carregando o editor de conteúdo da ONG.";
 
-  if (!window.startSalDaTerraCMS) {
-    gateEl.hidden = false;
+  try {
+    await loadScript("/admin/decap-cms.js");
+    await loadScript("/admin/preview.js");
+  } catch {
+    cmsStarted = false;
     showScreen("login");
     setStatus("Erro ao carregar o editor de conteúdo. Recarregue a página.");
-    cmsStarted = false;
     return;
   }
+
+  if (!window.startSalDaTerraCMS) {
+    cmsStarted = false;
+    showScreen("login");
+    setStatus("Erro ao inicializar o editor de conteúdo. Recarregue a página.");
+    return;
+  }
+
+  gateEl.hidden = true;
+  gateEl.setAttribute("aria-hidden", "true");
 
   if (isLocalHost) {
     window.startSalDaTerraCMS();
@@ -215,7 +258,7 @@ loginForm.addEventListener("submit", async (event) => {
   setFormBusy(loginForm, true);
   try {
     const user = await login(email, password);
-    launchCMS(user);
+    await launchCMS(user);
   } catch (error) {
     setStatus(translateError(error));
   } finally {
@@ -277,7 +320,7 @@ inviteForm.addEventListener("submit", async (event) => {
       user = await updateUser({ data: { full_name: fullName } }).catch(() => user);
     }
     pendingInviteToken = "";
-    launchCMS(user);
+    await launchCMS(user);
   } catch (error) {
     setStatus(translateError(error));
   } finally {
@@ -304,7 +347,7 @@ recoveryForm.addEventListener("submit", async (event) => {
   setFormBusy(recoveryForm, true);
   try {
     const user = await updateUser({ password });
-    launchCMS(user);
+    await launchCMS(user);
   } catch (error) {
     setStatus(translateError(error));
   } finally {
@@ -317,11 +360,12 @@ backToLoginBtn.addEventListener("click", () => showScreen("login"));
 
 async function boot(): Promise<void> {
   if (isLocalHost) {
-    launchCMS();
+    await launchCMS();
     return;
   }
 
   showScreen("loading");
+  normalizeIdentityHash();
 
   try {
     const callback = await handleAuthCallback();
@@ -335,7 +379,7 @@ async function boot(): Promise<void> {
       return;
     }
     if (callback?.user) {
-      launchCMS(callback.user);
+      await launchCMS(callback.user);
       return;
     }
   } catch (error) {
@@ -347,7 +391,7 @@ async function boot(): Promise<void> {
 
   const currentUser = await getUser();
   if (currentUser) {
-    launchCMS(currentUser);
+    await launchCMS(currentUser);
     return;
   }
 
