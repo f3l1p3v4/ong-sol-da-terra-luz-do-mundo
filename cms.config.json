@@ -36,6 +36,7 @@
               "name": "logo",
               "label": "Logotipo (opcional)",
               "widget": "image",
+              "choose_url": false,
               "required": false,
               "default": "",
               "hint": "Envie somente arquivos autorizados pela ONG. Prefira WebP/JPEG até 1600 px; não publique capturas de redes sociais."
@@ -95,6 +96,7 @@
               "name": "socialImage",
               "label": "Imagem social padrão",
               "widget": "image",
+              "choose_url": false,
               "required": false,
               "default": "",
               "hint": "Envie somente arquivos autorizados pela ONG. Prefira WebP/JPEG até 1600 px; não publique capturas de redes sociais."
@@ -130,6 +132,7 @@
                   "name": "qrCode",
                   "label": "QR Code institucional",
                   "widget": "image",
+                  "choose_url": false,
                   "required": false,
                   "default": "",
                   "hint": "Envie somente arquivos autorizados pela ONG. Prefira WebP/JPEG até 1600 px; não publique capturas de redes sociais."
@@ -164,6 +167,7 @@
               "name": "image",
               "label": "Imagem (opcional)",
               "widget": "image",
+              "choose_url": false,
               "required": false,
               "default": "",
               "hint": "Envie somente arquivos autorizados pela ONG. Prefira WebP/JPEG até 1600 px; não publique capturas de redes sociais."
@@ -228,6 +232,7 @@
               "name": "image",
               "label": "Imagem (opcional)",
               "widget": "image",
+              "choose_url": false,
               "required": false,
               "default": "",
               "hint": "Envie somente arquivos autorizados pela ONG. Prefira WebP/JPEG até 1600 px; não publique capturas de redes sociais."
@@ -278,6 +283,7 @@
           "name": "image",
           "label": "Imagem (opcional)",
           "widget": "image",
+          "choose_url": false,
           "required": false,
           "default": "",
           "hint": "Envie somente arquivos autorizados pela ONG. Prefira WebP/JPEG até 1600 px; não publique capturas de redes sociais."
@@ -357,6 +363,7 @@
           "name": "image",
           "label": "Imagem (opcional)",
           "widget": "image",
+          "choose_url": false,
           "required": false,
           "default": "",
           "hint": "Envie somente arquivos autorizados pela ONG. Prefira WebP/JPEG até 1600 px; não publique capturas de redes sociais."
@@ -407,6 +414,7 @@
           "name": "image",
           "label": "Fotografia",
           "widget": "image",
+          "choose_url": false,
           "hint": "A ONG precisa confirmar autorização de uso, especialmente para crianças."
         },
         {
