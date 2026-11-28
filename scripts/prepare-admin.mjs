@@ -7,7 +7,7 @@ const repo=process.env.CMS_GITHUB_REPO;
 if(repo && !/^[a-zA-Z0-9_.-]+\/[a-zA-Z0-9_.-]+$/.test(repo)) throw new Error('CMS_GITHUB_REPO deve ser organizacao/repositorio.');
 if(repo) config.backend.repo=repo;
 config.backend.branch=process.env.CMS_GITHUB_BRANCH || 'main';
-if(process.env.PUBLIC_SITE_URL){config.site_url=process.env.PUBLIC_SITE_URL;config.display_url=config.site_url;}
+if(process.env.PUBLIC_SITE_URL){config.site_url=process.env.PUBLIC_SITE_URL;config.display_url=config.site_url;config.backend.api_root=`${config.site_url.replace(/\/$/,'')}/api/cms-git`;}
 if(!repo) console.warn('CMS: repositório de produção não configurado. Edição local disponível com npm run cms.');
 await mkdir('public/admin',{recursive:true});
 await writeFile('public/admin/config.yml',stringify(config));

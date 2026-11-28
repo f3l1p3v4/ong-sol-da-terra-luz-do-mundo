@@ -1,2 +1,261 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>Painel de conteúdo | Sal da Terra Luz do Mundo</title><script is:inline>window.CMS_MANUAL_INIT=true;</script></head><body><noscript>O painel de edição precisa de JavaScript. O site público funciona sem ele.</noscript><script is:inline src="/admin/decap-cms.js"></script><script is:inline src="/admin/preview.js"></script></body></html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Painel de conteúdo | Sal da Terra Luz do Mundo</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <script is:inline>window.CMS_MANUAL_INIT = true;</script>
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      #auth-gate[hidden] {
+        display: none;
+      }
+      #auth-gate {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: grid;
+        place-items: center;
+        padding: 1.5rem;
+        background: #f6f3ee;
+        color: #162229;
+        font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+      }
+      .auth-card {
+        width: 100%;
+        max-width: 420px;
+        background: #ffffff;
+        border: 1px solid #e3ddd3;
+        border-radius: 16px;
+        padding: 2rem;
+        box-shadow: 0 18px 40px rgba(18, 63, 76, 0.08);
+      }
+      .auth-brand {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        margin-bottom: 1.25rem;
+        color: #123f4c;
+        font-size: 0.85rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+      .auth-card h1 {
+        margin: 0 0 0.4rem;
+        font-size: 1.5rem;
+        line-height: 1.2;
+        color: #123f4c;
+      }
+      .auth-subtitle {
+        margin: 0 0 1.4rem;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        color: #4f5f68;
+      }
+      .auth-status {
+        margin: 0 0 1rem;
+        padding: 0.75rem 0.9rem;
+        border-radius: 10px;
+        font-size: 0.9rem;
+        line-height: 1.45;
+      }
+      .auth-status[data-kind="error"] {
+        background: #fdf0ef;
+        color: #9e2a2b;
+        border: 1px solid #f4c7c7;
+      }
+      .auth-status[data-kind="success"] {
+        background: #eef7f3;
+        color: #1b5e43;
+        border: 1px solid #c3e6d6;
+      }
+      .auth-form {
+        display: grid;
+        gap: 0.95rem;
+      }
+      .auth-form[hidden],
+      .auth-loading[hidden],
+      .oauth-providers[hidden] {
+        display: none;
+      }
+      .field {
+        display: grid;
+        gap: 0.35rem;
+      }
+      .field label {
+        font-size: 0.88rem;
+        font-weight: 600;
+        color: #243740;
+      }
+      .field input {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 0.72rem 0.85rem;
+        border: 1px solid #cfd8dc;
+        border-radius: 10px;
+        font: inherit;
+        font-size: 0.98rem;
+        color: #162229;
+        background: #ffffff;
+      }
+      .field input:focus {
+        outline: 2px solid #123f4c;
+        outline-offset: 1px;
+        border-color: #123f4c;
+      }
+      .btn-primary,
+      .btn-secondary,
+      .btn-link {
+        font: inherit;
+        cursor: pointer;
+      }
+      .btn-primary {
+        padding: 0.8rem 1rem;
+        border: 0;
+        border-radius: 10px;
+        background: #123f4c;
+        color: #ffffff;
+        font-weight: 600;
+        font-size: 0.98rem;
+      }
+      .btn-primary:hover {
+        background: #0d303a;
+      }
+      .btn-primary:disabled,
+      .btn-secondary:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+      :global(#oauth-providers .btn-secondary) {
+        width: 100%;
+        padding: 0.72rem 1rem;
+        border: 1px solid #cfd8dc;
+        border-radius: 10px;
+        background: #ffffff;
+        color: #123f4c;
+        font: inherit;
+        font-weight: 600;
+        font-size: 0.94rem;
+        cursor: pointer;
+      }
+      :global(#oauth-providers .btn-secondary:hover) {
+        background: #f6f3ee;
+      }
+      .btn-link {
+        justify-self: start;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: #123f4c;
+        font-size: 0.9rem;
+        text-decoration: underline;
+      }
+      .oauth-providers {
+        display: grid;
+        gap: 0.6rem;
+        margin-top: 1rem;
+        padding-top: 1rem;
+        border-top: 1px solid #e9e4dc;
+      }
+      .auth-loading {
+        padding: 0.75rem 0;
+        color: #4f5f68;
+        font-size: 0.95rem;
+      }
+      .auth-footer {
+        margin-top: 1.4rem;
+        padding-top: 1rem;
+        border-top: 1px solid #e9e4dc;
+        font-size: 0.84rem;
+        color: #607079;
+      }
+      .auth-footer a {
+        color: #123f4c;
+      }
+    </style>
+  </head>
+  <body>
+    <noscript>O painel de edição precisa de JavaScript. O site público funciona sem ele.</noscript>
+
+    <main id="auth-gate" aria-live="polite">
+      <section class="auth-card">
+        <div class="auth-brand">
+          <span aria-hidden="true">✳</span>
+          <span>Sal da Terra Luz do Mundo</span>
+        </div>
+
+        <h1 id="auth-title">Verificando acesso...</h1>
+        <p id="auth-subtitle" class="auth-subtitle">Aguarde um instante enquanto preparamos o painel.</p>
+
+        <div id="auth-status" class="auth-status" role="alert" hidden></div>
+        <div id="auth-loading" class="auth-loading">Carregando...</div>
+
+        <form id="login-form" class="auth-form" hidden>
+          <div class="field">
+            <label for="login-email">E-mail</label>
+            <input id="login-email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="login-password">Senha</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required />
+          </div>
+          <button class="btn-primary" type="submit">Entrar</button>
+          <button id="show-forgot" class="btn-link" type="button">Esqueci minha senha</button>
+        </form>
+
+        <div id="oauth-providers" class="oauth-providers" hidden></div>
+
+        <form id="forgot-form" class="auth-form" hidden>
+          <div class="field">
+            <label for="forgot-email">E-mail cadastrado</label>
+            <input id="forgot-email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <button class="btn-primary" type="submit">Enviar link de recuperação</button>
+          <button id="back-to-login" class="btn-link" type="button">Voltar para o login</button>
+        </form>
+
+        <form id="invite-form" class="auth-form" hidden>
+          <div class="field">
+            <label for="invite-name">Seu nome</label>
+            <input id="invite-name" name="name" type="text" autocomplete="name" placeholder="Ex.: Maria Silva" required />
+          </div>
+          <div class="field">
+            <label for="invite-password">Crie uma senha (mínimo 8 caracteres)</label>
+            <input id="invite-password" name="password" type="password" autocomplete="new-password" minlength="8" required />
+          </div>
+          <div class="field">
+            <label for="invite-confirm">Confirmar senha</label>
+            <input id="invite-confirm" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required />
+          </div>
+          <button class="btn-primary" type="submit">Ativar conta e entrar</button>
+        </form>
+
+        <form id="recovery-form" class="auth-form" hidden>
+          <div class="field">
+            <label for="recovery-password">Nova senha (mínimo 8 caracteres)</label>
+            <input id="recovery-password" name="password" type="password" autocomplete="new-password" minlength="8" required />
+          </div>
+          <div class="field">
+            <label for="recovery-confirm">Confirmar nova senha</label>
+            <input id="recovery-confirm" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required />
+          </div>
+          <button class="btn-primary" type="submit">Salvar nova senha</button>
+        </form>
+
+        <div class="auth-footer">
+          Acesso restrito à equipe convidada da ONG. <a href="/">Voltar ao site</a>
+        </div>
+      </section>
+    </main>
+
+    <script is:inline src="/admin/decap-cms.js"></script>
+    <script is:inline src="/admin/preview.js"></script>
+    <script src="../../scripts/admin-auth.ts"></script>
+  </body>
+</html>
