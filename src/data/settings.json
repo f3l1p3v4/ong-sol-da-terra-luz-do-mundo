@@ -1,21 +1,21 @@
 {
-  "name": "ONG Sal da Terra Luz do Mundo",
-  "logo": "",
-  "description": "Acolhimento e oportunidades em Campo Grande: auxílio psicossocial, doações, educação, cultura e geração de renda.",
-  "phone": "(67) 3355-7081",
-  "whatsapp": "(67) 9 9152-7486",
-  "whatsappUrl": "https://wa.me/5567991527486",
-  "email": "ong.saldaterralusdomundo@gmail.com",
-  "address": "Rua Arquiteto Vila Nova Artiga, 1313, Jardim das Hortênsias, Campo Grande — MS, CEP 79084-200",
-  "cnpj": "21.799.386/0001-13",
-  "instagram": "https://www.instagram.com/ong.sal.da.terra/",
-  "facebook": "",
-  "socialImage": "",
   "donations": {
-    "enabled": false,
+    "enabled": true,
     "pix": "",
     "beneficiary": "",
     "qrCode": "",
     "bank": ""
-  }
+  },
+  "cnpj": "21.799.386/0001-13",
+  "facebook": "",
+  "logo": "",
+  "name": "ONG Sal da Terra Luz do Mundo",
+  "phone": "(67) 3355-7081",
+  "socialImage": "",
+  "whatsapp": "(67) 9 9152-7486",
+  "instagram": "https://www.instagram.com/ong.sal.da.terra/",
+  "address": "Rua Arquiteto Vila Nova Artiga, 1313, Jardim das Hortênsias, Campo Grande — MS, CEP 79084-200",
+  "email": "ong.saldaterralusdomundo@gmail.com",
+  "description": "Acolhimento e oportunidades em Campo Grande: auxílio psicossocial, doações, educação, cultura e geração de renda.",
+  "whatsappUrl": "https://wa.me/5567991527486"
 }
